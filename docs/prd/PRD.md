@@ -75,6 +75,7 @@ Everything in the brief is in release 1. Section 18 maps each line of the brief 
 - Silent printing to kitchen or receipt printers (normal browser printing is included)
 - Several outlets under one account, custom domains, public reviews, native apps
 - Offline ordering, SMS or WhatsApp, languages other than English
+- Businesses other than restaurants. Section 21 proposes how to add them later.
 
 ---
 
@@ -771,3 +772,596 @@ The document works with the defaults below. Correct any that are wrong.
 | How each UPI app treats the bill QR with a personal UPI ID | **Not tested** (M0) |
 | Gateways accept unregistered individuals | [Cashfree onboarding guide](https://www.cashfree.com/docs/partners/embedded/get-started) and [Razorpay KYC list](https://razorpay.com/docs/build/llm-docs/payments/business-types-kyc-documents.md) accept other business proofs. AutoPay approval for such accounts is **not confirmed**. |
 | Competitor prices | Mostly not public; not relied on here |
+
+---
+
+## 21. Other businesses
+
+**Status: proposal, not part of release 1.** Sections 1 to 20 describe the restaurant product and are unchanged. This section describes how the same platform can later serve 31 more kinds of business. It needs the founder’s approval, and none of it is built.
+
+### 21.1 Rules for adding a business
+
+- **EXP-1** Restaurants come first. Cafés, sweet shops, bakeries, juice shops and food stalls may follow once 7 restaurants are paying and using the product daily.
+- **EXP-2** Any other business starts only when about 100 restaurants are paying and 5 owners of that business have agreed to prepay. These numbers are judgement, not benchmarks.
+- **EXP-3** Each business uses the same base: registration, roles, go-live checklist, QR codes, bills, payments, coupons, landing page, reviews, sales, audit trail, privacy and security (sections 4 to 14).
+- **EXP-4** Decisions D1 and D2 also apply here. Staff take payments, and bills are simple bills without GST. A business that must issue GST invoices needs a separate billing system. **Open question:** customers who book from home cannot scan a QR shown by staff, so advances (`BOK-3`, `ADV-1`) and shared payments (`TUR-2`) need either staff confirming the money by hand or a payment gateway. D1 must be revisited before these are built.
+- **EXP-5** Each business may have its own product name, words and look. Its data stays separate from every other business (`SEC-1`).
+- **EXP-6** Reminders open a ready message that staff send from their own phone. Automatic SMS or WhatsApp stays out of scope.
+- **EXP-7** Legal notes below are reminders, not advice. Rules differ by state and must be checked before selling.
+
+### 21.2 Shared parts
+
+Each part is built once and reused.
+
+#### Booking
+
+- **BOK-1** (Must) **Calendar of slots.** As the owner, I see every booking by day, person, room or court. One calendar for each thing that can be booked, with working hours, breaks and holidays. *Done when:* two people can’t get the same slot; works on a phone.
+- **BOK-2** (Must) **Customer books online.** As a customer, I pick a service, day and time without calling. From the website or a QR. No app and no login. *Done when:* only free slots show; customer gets a link to the booking.
+- **BOK-3** (Should) **Advance to hold a slot.** As the owner, I ask for an advance so fewer people don’t turn up. Fixed amount or percentage. The rule for cancelling is shown before paying. *Done when:* an unpaid slot is released after a set time.
+- **BOK-4** (Must) **Reminders and changes.** As a customer, I’m reminded and can move my booking. Staff send a ready WhatsApp message in one tap. *Done when:* moving frees the old slot; cancelling follows the owner’s rule.
+- **BOK-5** (Should) **Walk-in queue.** As a walk-in, I see my number and about how long I’ll wait. Mixes walk-ins with bookings. *Done when:* says “about”, never an exact time.
+
+#### Timer
+
+- **TIM-1** (Must) **Start, pause and stop.** As staff, I start a station and the charge counts by itself. The time is kept on the server, so closing the screen changes nothing. *Done when:* A power cut never loses the start time; every pause is recorded.
+- **TIM-2** (Must) **Price by time.** As the owner, I set prices by hour, day and peak time. Smallest charge, rounding rule, weekday, weekend and night prices. *Done when:* price changes never affect a running session.
+- **TIM-3** (Must) **Time nearly over.** As staff, I’m told 10 minutes before time ends. Alert on the counter and on the customer’s phone page. One tap adds time. *Done when:* adding time checks the next booking.
+- **TIM-4** (Must) **One bill for time and food.** As a customer, I pay once for play time and snacks. Uses the same menu, orders and bill as restaurants. *Done when:* time and food show separately.
+
+#### Plans and passes
+
+- **PAS-1** (Must) **Plans and packs.** As the owner, I sell monthly plans, or packs such as 10 visits. Price, length, visits, freeze days and what’s included. *Done when:* old members keep their price until renewal.
+- **PAS-2** (Must) **Who has paid and who hasn’t.** As the owner, I see dues in one list. Paid, due soon and late, with total money due. *Done when:* part payments are allowed; totals match the bills.
+- **PAS-3** (Must) **Renewal reminder.** As the owner, I remind people before their plan ends. One tap opens a ready WhatsApp message with the amount. *Done when:* a person who paid isn’t reminded.
+- **PAS-4** (Should) **Check in by QR.** As a member, I scan and I’m marked present. Shows staff the name, plan and days left. *Done when:* an ended plan shows a clear warning; one pack visit is used for each check-in.
+
+#### Job tracking
+
+- **JOB-1** (Must) **Job ticket.** As staff, I record what was left, its condition and the promised date. Photos, notes, price and a number tag. The customer gets a link. *Done when:* photos are saved before work starts.
+- **JOB-2** (Must) **Status the customer can see.** As a customer, I check whether it’s ready without calling. Received, working, ready, handed over. Each business can rename the steps. *Done when:* link shows only that job.
+- **JOB-3** (Should) **Approve the price first.** As a customer, I approve extra work before it’s done. Sends the estimate. Approve or refuse with one tap. *Done when:* work can’t be billed above the approved amount.
+- **JOB-4** (Should) **Late and unclaimed jobs.** As the owner, I see jobs that are late or not collected. Sorted by promised date and money still due. *Done when:* handing over needs the balance or a reason.
+
+#### Advance and balance
+
+- **ADV-1** (Must) **Take an advance.** As the owner, I take part now and the rest later. Receipt for each payment, with the balance always visible. *Done when:* the balance is always total minus payments.
+- **ADV-2** (Should) **Quotation to bill.** As the owner, I send a price and turn it into a bill once agreed. Each change keeps the older version. *Done when:* customer’s approval is saved with date.
+- **ADV-3** (Must) **Cancel and return money.** As the owner, my cancellation rule is applied the same way for everyone. Shows how much to return by date. *Done when:* A manager can change it with a reason.
+
+### 21.3 Overview
+
+| # | Business | When | Uses |
+|---|---|---|---|
+| 1 | Restaurants and dhabas | Release 1 | Orders |
+| 2 | Cafés | First | Orders |
+| 3 | Sweet shops | First | Orders, Advance and balance |
+| 4 | Bakeries | First | Orders, Advance and balance, Job tracking |
+| 5 | Juice and ice cream shops | First | Orders |
+| 6 | Food trucks and stalls | First | Orders |
+| 7 | Cloud kitchens | Next | Orders |
+| 8 | Food courts | Next | Orders |
+| 9 | Canteens and mess services | Next | Plans and passes, Orders |
+| 10 | Caterers | Next | Advance and balance, Orders |
+| 11 | Small hotels and guest houses | Next | Booking, Orders, Advance and balance |
+| 12 | Banquet halls | Later | Booking, Advance and balance |
+| 13 | Gaming parlours | Next | Timer, Orders, Plans and passes, Booking |
+| 14 | Snooker and pool clubs | Later | Timer, Orders, Plans and passes |
+| 15 | Bowling and play zones | Later | Booking, Timer, Orders |
+| 16 | Turfs and sports courts | Next | Booking, Advance and balance, Plans and passes |
+| 17 | Salons and barber shops | Next | Booking, Plans and passes |
+| 18 | Beauty parlours and spas | Next | Booking, Plans and passes, Advance and balance |
+| 19 | Tattoo studios | Later | Booking, Advance and balance, Job tracking |
+| 20 | Gyms | Next | Plans and passes, Booking |
+| 21 | Yoga, dance and music classes | Later | Plans and passes, Booking |
+| 22 | Tuition and coaching centres | Next | Plans and passes |
+| 23 | PGs and hostels | Next | Plans and passes, Job tracking |
+| 24 | Co-working spaces | Later | Booking, Plans and passes, Timer |
+| 25 | Laundry and dry cleaners | Next | Job tracking, Advance and balance |
+| 26 | Car and bike washes | Later | Job tracking, Plans and passes, Booking |
+| 27 | Garages and service centres | Next | Job tracking, Advance and balance |
+| 28 | Mobile and appliance repair shops | Next | Job tracking, Advance and balance |
+| 29 | Tailors and boutiques | Next | Job tracking, Advance and balance, Booking |
+| 30 | Photo studios | Later | Booking, Advance and balance, Job tracking |
+| 31 | Pet grooming shops | Later | Booking, Plans and passes |
+| 32 | Clinics and dentists | Last | Booking, Advance and balance |
+
+### 21.4 Requirements for each business
+
+Business 1, restaurants and dhabas, is covered by sections 1 to 20.
+
+#### 2. Cafés
+
+**How it works:** Customer orders at the counter or table → Gets a token → Collects when the token shows → Pays before or after
+
+- **CAF-1** (Must) **Token screen.** A TV or tablet shows tokens being made and tokens ready. *Done when:* readable from 5 metres; ready tokens clear after collection.
+- **CAF-2** (Must) **Sizes, milk and add-ons.** Small or large, oat milk, extra shot, less sugar, each with its price. *Done when:* choices print on the order slip; price changes as choices are tapped.
+- **CAF-3** (Should) **Stamp card.** Buy 9 coffees and get 1 free, by phone number instead of a paper card. *Done when:* one stamp for each paid drink; staff can’t add stamps without a bill.
+- **CAF-4** (Must) **Pay first or later.** The owner chooses for counter and table orders. *Done when:* pay-first orders reach the kitchen only after payment.
+- **CAF-5** (Should) **Laptop hours.** Tells staff when a table has sat for 90 minutes without a new order, so they can offer something. *Done when:* time can be changed; never shown to the guest.
+
+**Uses:** Orders. **Words on screen:** table or token, order, counter.
+
+**Not included at first:** Coffee machine links, full stock keeping.
+
+**Check before selling:** Food licence number on bills.
+
+#### 3. Sweet shops
+
+**How it works:** Customer picks sweets → Staff weigh and bill → Festival orders are booked with an advance
+
+- **SWT-1** (Must) **Sell by weight.** Type 250 g or tap quick weights, and the price is worked out. *Done when:* price is right to the rupee for any weight; box weight can be taken off.
+- **SWT-2** (Must) **Mixed box builder.** Fill a 1 kg box with several sweets at different prices. *Done when:* total weight and price always show; saved boxes can be reused.
+- **SWT-3** (Must) **Festival pre-orders.** Diwali and Rakhi orders with pickup day, time slot and advance. *Done when:* orders stop when the day’s limit is full; balance shows at pickup.
+- **SWT-4** (Should) **Packing list for the day.** Adds up all boxes to make for tomorrow, by sweet and weight. *Done when:* matches the open orders exactly.
+- **SWT-5** (Should) **Best-before on the label.** Prints made-on and best-before dates for each sweet. *Done when:* date comes from the days set by the owner.
+
+**Uses:** Orders, Advance and balance. **Words on screen:** counter, box, order.
+
+**Not included at first:** Reading weight directly from a scale.
+
+**Check before selling:** Food licence and best-before rules for sweets. Weighing scale rules.
+
+#### 4. Bakeries
+
+**How it works:** Customer buys at the counter or orders a cake → Pays an advance → Baker follows the day’s list → Customer collects
+
+- **BAK-1** (Must) **Custom cake form.** Flavour, weight, eggless, message, photo, date and time in one form. *Done when:* message shows exactly as typed; date and phone number are required.
+- **BAK-2** (Must) **Cake day board.** The baker sees cakes by pickup time, with photo and message. *Done when:* oldest pickup first; late cakes are marked in words.
+- **BAK-3** (Must) **Advance and balance.** Take part now and see the balance at pickup. *Done when:* balance shows before handing over.
+- **BAK-4** (Should) **Birthday reminder.** Next year, reminds the owner a week before the same birthday. *Done when:* only customers who agreed; one tap opens WhatsApp.
+- **BAK-5** (Should) **Evening price for fresh items.** Lowers the price of today’s bread after a chosen time. *Done when:* price returns to normal next morning.
+
+**Uses:** Orders, Advance and balance, Job tracking. **Words on screen:** counter, cake order.
+
+**Not included at first:** Full recipe costing.
+
+**Check before selling:** Food licence. Egg or eggless mark.
+
+#### 5. Juice and ice cream shops
+
+**How it works:** Customer orders → Pays → Token is called → Collects
+
+- **JUI-1** (Must) **Three-tap billing.** Large picture buttons for the 12 best sellers. *Done when:* A common order takes 3 taps or fewer.
+- **JUI-2** (Must) **Scoops, cones and toppings.** Pick scoops, cone or cup, and toppings with prices. *Done when:* free toppings can have a limit.
+- **JUI-3** (Must) **Fruit of the day.** Turn seasonal fruits on or off each morning. *Done when:* changes show on the QR menu at once.
+- **JUI-4** (Must) **Less sugar and no ice.** Quick buttons that print on the slip. *Done when:* choice is large on the maker’s screen.
+- **JUI-5** (Should) **Hot day counter.** Shows how much more sells on hot days, using the shop’s own past sales. *Done when:* starts after 60 days of sales; always says “about”.
+
+**Uses:** Orders. **Words on screen:** counter, token.
+
+**Not included at first:** Freezer sensors.
+
+**Check before selling:** Food licence number on bills.
+
+#### 6. Food trucks and stalls
+
+**How it works:** Customer scans at the stall → Orders and waits nearby → Phone says ready → Collects
+
+- **TRK-1** (Must) **Today’s place and hours.** The owner taps “I’m here” and the website shows the map spot and closing time. *Done when:* switches off by itself at closing time.
+- **TRK-2** (Must) **Ready alert.** The customer’s page changes and makes a sound when food is ready. *Done when:* works while the page is open; token is also called on the stall screen.
+- **TRK-3** (Must) **Short menu for today.** Pick today’s dishes from the full menu. *Done when:* yesterday’s choice can be copied.
+- **TRK-4** (Must) **Pause new orders.** One tap stops orders for 10 minutes during a rush. *Done when:* customers see when ordering starts again.
+- **TRK-5** (Should) **Best spot report.** Compares sales by place and hour. *Done when:* needs 3 visits to a place before comparing.
+
+**Uses:** Orders. **Words on screen:** spot, token.
+
+**Not included at first:** Route planning.
+
+**Check before selling:** Food licence, local vending permission.
+
+#### 7. Cloud kitchens
+
+**How it works:** Order arrives by website or phone → Kitchen cooks → Rider collects → Payment is matched
+
+- **CLO-1** (Must) **Several brands, one kitchen.** Each brand has its own menu and page, and one cooking screen. *Done when:* ticket shows the brand clearly; sales show separately.
+- **CLO-2** (Must) **Delivery address and area.** Customer gives an address. The owner sets areas, fee and smallest order. *Done when:* outside areas are refused politely.
+- **CLO-3** (Must) **Packing check.** A list to tick before sealing: dishes, cutlery, sauces. *Done when:* can’t be marked packed until all are ticked.
+- **CLO-4** (Must) **Rider handover.** Rider name, phone and time of pickup. *Done when:* customer sees “On the way”; cash to collect is shown.
+- **CLO-5** (Should) **Orders typed from other apps.** Quickly enter an outside order so sales stay in one place. *Done when:* marked by source; fees can be entered to show what’s left.
+
+**Uses:** Orders. **Words on screen:** order, rider, brand.
+
+**Not included at first:** Direct Zomato and Swiggy link, live rider map.
+
+**Check before selling:** Food licence for each kitchen and rules for each brand.
+
+#### 8. Food courts
+
+**How it works:** Guest scans one QR → Orders from many stalls → Each stall gets its part → Guest collects by token
+
+- **FCT-1** (Must) **One QR for all stalls.** All menus in one place, with one cart. *Done when:* each stall sees only its own dishes.
+- **FCT-2** (Must) **Split money by stall.** Shows what each stall sold and what it should receive. *Done when:* stall totals add up to the full total.
+- **FCT-3** (Must) **Token for each stall.** The guest sees which stall is ready. *Done when:* one ready stall doesn’t close the others.
+- **FCT-4** (Must) **Stall on and off.** Each stall opens, closes and marks dishes sold out itself. *Done when:* A closed stall can’t get orders.
+- **FCT-5** (Should) **Rent and share report.** Works out fixed rent or a share of sales for each stall. *Done when:* rules can differ by stall; shows how the total was reached.
+
+**Uses:** Orders. **Words on screen:** stall, token, shared table.
+
+**Not included at first:** Holding prepaid money until the legal rules are checked.
+
+**Check before selling:** Prepaid balance may need approval under payment rules. Ask a lawyer.
+
+#### 9. Canteens and mess services
+
+**How it works:** Member joins a monthly plan → Scans at each meal → Skips when away → Pays dues
+
+- **CAN-1** (Must) **Meal plans.** Lunch, dinner or both, veg or non-veg, monthly or by meal count. *Done when:* A plan can start on any date.
+- **CAN-2** (Must) **Scan for a meal.** The member scans, and staff see a green or red screen. *Done when:* one meal is counted only once; works for 100 people in a rush.
+- **CAN-3** (Must) **Skip a meal.** Members mark leave before a cut-off time. *Done when:* the skipped meal is adjusted by the owner’s rule.
+- **CAN-4** (Must) **Tomorrow’s count.** Shows how many meals to cook after skips. *Done when:* final after the cut-off time.
+- **CAN-5** (Should) **Guest meals.** A member brings a guest, added to the monthly bill. *Done when:* shown separately on the bill.
+
+**Uses:** Plans and passes, Orders. **Words on screen:** member, meal, plan.
+
+**Not included at first:** Salary deduction links to company software.
+
+**Check before selling:** Food licence.
+
+#### 10. Caterers
+
+**How it works:** Customer asks → Caterer sends a price per plate → Advance is paid → Event is cooked and billed
+
+- **CAT-1** (Must) **Menu per plate.** Build a menu from starters, mains and sweets at a price per plate. *Done when:* extra dishes change the price at once.
+- **CAT-2** (Must) **Event calendar.** Dates, guests, place and stage of each event. *Done when:* warns when two events clash.
+- **CAT-3** (Must) **Payment stages.** For example 30% to book, 50% a week before, 20% after. *Done when:* shows what’s due this week.
+- **CAT-4** (Should) **Shopping list for the event.** Works out rough amounts from guests and recipes. *Done when:* the owner can correct amounts; marked as an estimate.
+- **CAT-5** (Must) **Extra plates on the day.** Record extra guests with the host’s approval. *Done when:* host’s approval is saved; added to the final bill.
+
+**Uses:** Advance and balance, Orders. **Words on screen:** event, quotation, plate.
+
+**Not included at first:** Full vendor accounts.
+
+**Check before selling:** Food licence. Clients who need GST invoices cannot be served (D2).
+
+#### 11. Small hotels and guest houses
+
+**How it works:** Guest books → Checks in → Orders food to the room → Pays one bill at checkout
+
+- **HOT-1** (Must) **Room board.** Free, booked, staying, needs cleaning and closed for repair. *Done when:* A dirty room can’t be given out.
+- **HOT-2** (Must) **Quick check-in.** Name, phone, ID type, people and dates. *Done when:* ID details are visible only to allowed staff.
+- **HOT-3** (Must) **Room service QR.** Order food, water, towels or cleaning from the room. *Done when:* charges go to the right room only; stops working after checkout.
+- **HOT-4** (Must) **One final bill.** Room, food, laundry and extras together. *Done when:* advance is taken off; late checkout can be added.
+- **HOT-5** (Should) **Cleaning list.** Tells cleaners which rooms to do first. *Done when:* rooms with arrivals today come first.
+
+**Uses:** Booking, Orders, Advance and balance. **Words on screen:** room, guest, stay.
+
+**Not included at first:** Links to booking sites.
+
+**Check before selling:** Guest ID records and extra registration for foreign guests. Protect ID copies.
+
+#### 12. Banquet halls
+
+**How it works:** Family visits → Date is held → Advance is paid → Event happens → Balance is cleared
+
+- **BAN-1** (Must) **Date hold.** Hold a date for a few days without full booking. *Done when:* hold ends by itself; second family can join a waiting list.
+- **BAN-2** (Must) **Packages.** Hall, food, decoration, music and rooms with prices. *Done when:* changes show in the quotation.
+- **BAN-3** (Must) **Payment dates.** A clear plan of what’s due and when. *Done when:* late payments show in one list.
+- **BAN-4** (Must) **Event sheet.** One page for staff: timing, menu, stage, contacts. *Done when:* latest version is always clear; prints on one A4 page.
+- **BAN-5** (Should) **Damage and extra hours.** Record with a photo and add to the final bill. *Done when:* reason and photo are required.
+
+**Uses:** Booking, Advance and balance. **Words on screen:** hall, event, package.
+
+**Not included at first:** Ticket sales.
+
+**Check before selling:** Fire, noise and local event permissions.
+
+#### 13. Gaming parlours
+
+**How it works:** Player picks a station → Timer starts → Orders snacks → Time ends → Pays one bill
+
+- **GAM-1** (Must) **Station board.** Every PC, PS5 and VR station as free, playing, nearly over or broken. *Done when:* updates by itself; time left is shown in minutes.
+- **GAM-2** (Must) **Price by station and players.** PS5 for 2 players can cost more than for 1. *Done when:* changing players mid-game is priced correctly.
+- **GAM-3** (Must) **Prepaid hours.** Sell 10 hours at a lower price and use them over time. *Done when:* hours left always show; expiry is shown before sale.
+- **GAM-4** (Must) **Food to the station.** Scan the station QR and order without stopping the game. *Done when:* added to the same bill.
+- **GAM-5** (Should) **Games list.** Shows which games are installed on which station. *Done when:* player can filter stations by game.
+- **GAM-6** (Should) **Small tournaments.** Entries, match list and results. *Done when:* entry fee is on a proper bill; no betting.
+
+**Uses:** Timer, Orders, Plans and passes, Booking. **Words on screen:** station, session, player.
+
+**Not included at first:** Locking PCs and consoles by software, betting or money games.
+
+**Check before selling:** Local licence, rules for children, age ratings.
+
+#### 14. Snooker and pool clubs
+
+**How it works:** Players start a table → Time counts → They order snacks → Loser or group pays
+
+- **SNO-1** (Must) **Table timer.** Charge by hour or by frame. *Done when:* changing the method needs a manager.
+- **SNO-2** (Must) **Who pays.** Split by player, or put it all on the loser of the frame. *Done when:* shares add up to the bill; can be changed before payment.
+- **SNO-3** (Must) **Member prices.** Different price for members and for quiet hours. *Done when:* lower price is chosen by itself.
+- **SNO-4** (Must) **Move to another table.** Keeps the time and orders. *Done when:* different table prices are counted correctly.
+- **SNO-5** (Should) **Club balance list.** Regulars who pay weekly, with a limit set by the owner. *Done when:* warns at the limit; each entry needs the member’s name.
+
+**Uses:** Timer, Orders, Plans and passes. **Words on screen:** table, frame, member.
+
+**Not included at first:** Automatic lights over the table.
+
+**Check before selling:** Local club licence.
+
+#### 15. Bowling and play zones
+
+**How it works:** Family books or walks in → Gets a slot → Plays → Extends or leaves
+
+- **BOW-1** (Must) **Group booking.** People, ages, slot and package. *Done when:* can’t go above the safe limit.
+- **BOW-2** (Must) **Child entry and exit.** A matching band number for parent and child. *Done when:* child leaves only with the matching adult; entry and exit times are saved.
+- **BOW-3** (Must) **Time-up alert.** Tells staff which group’s time is ending. *Done when:* 10 minutes and 0 minutes.
+- **BOW-4** (Must) **Birthday party plan.** Cake time, food, decoration, host and advance. *Done when:* one page for the party team.
+- **BOW-5** (Should) **Shoe or sock count.** Tracks what was given and returned. *Done when:* shows what’s missing at closing.
+
+**Uses:** Booking, Timer, Orders. **Words on screen:** lane, group, slot.
+
+**Not included at first:** Score machine links.
+
+**Check before selling:** Safety rules for children and rides.
+
+#### 16. Turfs and sports courts
+
+**How it works:** Captain books a slot → Pays an advance → Team plays → Balance is cleared
+
+- **TUR-1** (Must) **Live slot page.** Players see free slots by court and book by phone. *Done when:* two teams can’t book one slot.
+- **TUR-2** (Must) **Split between players.** The captain shares a link and each player pays a share. *Done when:* shows who has paid; works only with a payment company.
+- **TUR-3** (Must) **Weekly fixed slot.** Every Tuesday 8 pm for a regular team. *Done when:* one week can be skipped; holidays are handled.
+- **TUR-4** (Must) **Rain rule.** Cancel for rain and give a new date or credit. *Done when:* same rule for every team; all affected teams are listed.
+- **TUR-5** (Should) **Find a player.** A team short of one player can post an open spot. *Done when:* phone numbers stay hidden until both agree.
+
+**Uses:** Booking, Advance and balance, Plans and passes. **Words on screen:** court, slot, team.
+
+**Not included at first:** Live scoring.
+
+**Check before selling:** Local lighting and noise timings.
+
+#### 17. Salons and barber shops
+
+**How it works:** Customer books or walks in → Stylist does the service → Pays → Gets a reminder later
+
+- **SAL-1** (Must) **Queue for walk-ins.** Scan at the door and see your place in line. *Done when:* wait time is always “about”.
+- **SAL-2** (Must) **Choose your stylist.** Book by person or first free. *Done when:* shows only that person’s free times.
+- **SAL-3** (Must) **Staff commission.** Percentage by service and person. *Done when:* matches paid bills only; staff see only their own.
+- **SAL-4** (Must) **Next haircut reminder.** Uses each person’s usual gap, such as 24 days. *Done when:* starts after 3 visits; easy to say no.
+- **SAL-5** (Should) **Last style record.** Saves notes such as “side 2, top scissors”. *Done when:* photos only with permission.
+
+**Uses:** Booking, Plans and passes. **Words on screen:** chair, stylist, service.
+
+**Not included at first:** Full stock keeping.
+
+**Check before selling:** Care with customer photos.
+
+#### 18. Beauty parlours and spas
+
+**How it works:** Customer books → Shares skin notes → Has the service → Uses a package or pays
+
+- **BEA-1** (Must) **Packages and sessions.** Buy 6 facials, use them over time. *Done when:* sessions left always show.
+- **BEA-2** (Must) **Bridal booking.** Trial, wedding day, family members, place and payments. *Done when:* all dates are on one page.
+- **BEA-3** (Must) **Therapist and room together.** Both must be free for a booking. *Done when:* A room can’t be booked twice.
+- **BEA-4** (Must) **Allergy and skin notes.** Shows before the service starts. *Done when:* seen only by staff who need it; customer can remove it.
+- **BEA-5** (Should) **Choose a female or male therapist.** The customer’s choice is kept with the booking. *Done when:* changing it needs the customer’s yes.
+
+**Uses:** Booking, Plans and passes, Advance and balance. **Words on screen:** room, therapist, package.
+
+**Not included at first:** Medical treatments.
+
+**Check before selling:** Patch tests, trained staff, privacy in rooms.
+
+#### 19. Tattoo studios
+
+**How it works:** Customer shares an idea → Artist designs → Deposit is paid → Sessions are done → Aftercare follows
+
+- **TAT-1** (Must) **Design approval.** Share drafts and approve the final one. *Done when:* the approved version is locked.
+- **TAT-2** (Must) **Consent form.** Age, health questions and signature on a phone. *Done when:* no session starts without it; under 18 is refused.
+- **TAT-3** (Must) **Several sessions.** Large work over many days, with a price for each. *Done when:* shows what’s done and what’s left.
+- **TAT-4** (Must) **Aftercare messages.** Ready messages for day 1, 3 and 14. *Done when:* studio’s own text; says when to see a doctor.
+- **TAT-5** (Should) **Needle and ink record.** Batch numbers used for each session. *Done when:* can be found by customer or batch.
+
+**Uses:** Booking, Advance and balance, Job tracking. **Words on screen:** artist, design, session.
+
+**Not included at first:** Medical advice.
+
+**Check before selling:** Age proof, consent, needle safety and waste rules.
+
+#### 20. Gyms
+
+**How it works:** Person joins → Pays → Checks in daily → Renews
+
+- **GYM-1** (Must) **Renewals this week.** Who ends soon, who’s late and how much is due. *Done when:* totals match unpaid plans.
+- **GYM-2** (Must) **QR entry.** Scan at the door. Staff see name, photo and days left. *Done when:* an ended plan shows clearly; A shared code is noticed by photo.
+- **GYM-3** (Must) **Freeze a plan.** Pause for travel or illness by the owner’s rule. *Done when:* end date moves correctly; limit on days.
+- **GYM-4** (Must) **Members going quiet.** Lists people who stopped coming for 10 days, before they leave. *Done when:* uses their own usual pattern.
+- **GYM-5** (Should) **Workout card.** The trainer gives a simple plan on the phone. *Done when:* member can tick sets; old plans stay saved.
+
+**Uses:** Plans and passes, Booking. **Words on screen:** member, plan, trainer.
+
+**Not included at first:** Body sensors, diet or medical advice.
+
+**Check before selling:** Health declaration and emergency contact.
+
+#### 21. Yoga, dance and music classes
+
+**How it works:** Student tries a class → Joins a batch → Attendance is marked → Fees are paid
+
+- **YOG-1** (Must) **Batches.** Days, time, teacher, level and number of places. *Done when:* A full batch opens a waiting list.
+- **YOG-2** (Must) **Trial class.** Book one class and follow up after it. *Done when:* shows who hasn’t joined yet.
+- **YOG-3** (Must) **Class packs.** 10 classes to use within 60 days. *Done when:* classes left always show.
+- **YOG-4** (Must) **Missed class swap.** Join another batch when a class is missed. *Done when:* only when a place is free; limit set by owner.
+- **YOG-5** (Should) **Practice notes.** The teacher shares a song, video link or note after class. *Done when:* only that batch can see it.
+
+**Uses:** Plans and passes, Booking. **Words on screen:** batch, student, class.
+
+**Not included at first:** Live video classes.
+
+**Check before selling:** Permission from parents for children.
+
+#### 22. Tuition and coaching centres
+
+**How it works:** Student joins → Attendance is marked → Tests are held → Parents see fees and progress
+
+- **TUI-1** (Must) **Fees and instalments.** Fee plan by course, with dues and receipts. *Done when:* part payment is allowed; late list by batch.
+- **TUI-2** (Must) **Attendance to parents.** Marks absent students and opens a ready message for parents. *Done when:* sent only to the saved parent number.
+- **TUI-3** (Must) **Test marks.** Marks by subject with progress over time. *Done when:* each parent sees only their child.
+- **TUI-4** (Must) **Homework and notices.** One page for each batch. *Done when:* new notice shows at the top.
+- **TUI-5** (Should) **Brothers and sisters.** One parent sees all children and pays together. *Done when:* family discount can be set.
+
+**Uses:** Plans and passes. **Words on screen:** student, batch, parent.
+
+**Not included at first:** Online exams and full school records.
+
+**Check before selling:** Children’s data needs a parent’s permission. Check government coaching rules on age and refunds.
+
+#### 23. PGs and hostels
+
+**How it works:** Tenant books a bed → Pays deposit → Pays monthly → Leaves with notice
+
+- **PGH-1** (Must) **Bed map.** Every room and bed as free, booked, living or leaving soon. *Done when:* A bed can have one tenant only.
+- **PGH-2** (Must) **Rent day.** Rent, food and electricity share in one monthly bill. *Done when:* mid-month joining is worked out by days.
+- **PGH-3** (Must) **Electricity by room.** Enter the meter reading, and it splits among people. *Done when:* shows the reading and the maths.
+- **PGH-4** (Must) **Complaints.** Tenant sends a photo. The owner gives it to someone and closes it. *Done when:* shows days open; tenant confirms it’s fixed.
+- **PGH-5** (Must) **Leaving and deposit.** Notice date, damage, dues and money to return. *Done when:* each deduction has a reason.
+
+**Uses:** Plans and passes, Job tracking. **Words on screen:** bed, tenant, rent.
+
+**Not included at first:** Making legal rent agreements.
+
+**Check before selling:** Tenant ID and local police registration. Protect ID copies.
+
+#### 24. Co-working spaces
+
+**How it works:** Visitor books a day pass or plan → Checks in → Uses rooms → Pays
+
+- **COW-1** (Must) **Desk plans.** Day pass, 10-day pack, hot desk and fixed desk. *Done when:* can’t sell more than the seats.
+- **COW-2** (Must) **Meeting room hours.** Book by the hour, with free hours in some plans. *Done when:* free hours are used first.
+- **COW-3** (Must) **Company account.** One bill for a team, with people added or removed. *Done when:* shows cost by person.
+- **COW-4** (Must) **Visitor entry.** The visitor scans, and the host is told. *Done when:* leaving time is saved.
+- **COW-5** (Should) **Empty desk offers.** Sell unused desks for the afternoon at a lower price. *Done when:* never shows desks already booked.
+
+**Uses:** Booking, Plans and passes, Timer. **Words on screen:** desk, member, meeting room.
+
+**Not included at first:** Door lock links.
+
+**Check before selling:** Visitor records and data privacy.
+
+#### 25. Laundry and dry cleaners
+
+**How it works:** Clothes are collected → Tagged and washed → Marked ready → Returned and paid
+
+- **LAU-1** (Must) **Quick item count.** Tap shirt, trouser or saree with a price for wash, iron or dry clean. *Done when:* total shows as items are tapped.
+- **LAU-2** (Must) **Tags.** A printed number for each item or bag. *Done when:* any tag finds its order.
+- **LAU-3** (Must) **Stain and damage photos.** Saved before washing, and the customer can see them. *Done when:* photo can’t be replaced later.
+- **LAU-4** (Must) **Pickup and delivery slots.** The customer chooses the time. *Done when:* day list is sorted by area.
+- **LAU-5** (Should) **Missing item check.** Counts items again before packing. *Done when:* can’t be marked ready if the count is different.
+
+**Uses:** Job tracking, Advance and balance. **Words on screen:** bag, item, tag.
+
+**Not included at first:** Route maps.
+
+**Check before selling:** Clear rule for loss and damage.
+
+#### 26. Car and bike washes
+
+**How it works:** Vehicle arrives → Photo is taken → Wash is done → Owner pays and leaves
+
+- **CAR-1** (Must) **Vehicle number search.** Type the number and see the owner, last wash and plan. *Done when:* A new vehicle takes under 30 seconds to add.
+- **CAR-2** (Must) **Bay board.** Waiting, washing, drying, ready. *Done when:* shows the time in each step.
+- **CAR-3** (Must) **Monthly wash pass.** For example 4 washes a month for one vehicle. *Done when:* can’t be used for another vehicle.
+- **CAR-4** (Must) **Before photos.** Four quick photos of scratches before washing. *Done when:* saved with time.
+- **CAR-5** (Should) **Rain promise.** A free rinse if it rains within 24 hours, by the owner’s rule. *Done when:* used once for each wash.
+
+**Uses:** Job tracking, Plans and passes, Booking. **Words on screen:** vehicle, bay, wash.
+
+**Not included at first:** Reading number plates by camera.
+
+**Check before selling:** Water use rules in some cities.
+
+#### 27. Garages and service centres
+
+**How it works:** Vehicle comes in → Problem is noted → Estimate is approved → Work is done → Bill is paid
+
+- **GAR-1** (Must) **Job card.** Kilometres, fuel level, complaints, photos and promised time. *Done when:* customer gets a copy.
+- **GAR-2** (Must) **Approve before repair.** Parts and labour prices with photos. Approve each line. *Done when:* unapproved work can’t be billed.
+- **GAR-3** (Must) **Parts and labour bill.** Shown separately, with warranty for each part. *Done when:* parts and labour add up to the bill total.
+- **GAR-4** (Must) **Service reminder.** By date or by likely kilometres. *Done when:* kilometres are marked as a guess.
+- **GAR-5** (Should) **Old parts shown.** A photo of the replaced part builds trust. *Done when:* photo is saved with the bill.
+
+**Uses:** Job tracking, Advance and balance. **Words on screen:** vehicle, job card, part.
+
+**Not included at first:** Full parts stock.
+
+**Check before selling:** Garages that must give GST invoices cannot be served (D2).
+
+#### 28. Mobile and appliance repair shops
+
+**How it works:** Device is given → Checked → Price is approved → Repaired → Collected
+
+- **REP-1** (Must) **Device check-in.** Model, IMEI or serial number, problem, condition photos. *Done when:* checks what works before opening.
+- **REP-2** (Must) **Repair status link.** The customer sees each step without calling. *Done when:* shows only that device.
+- **REP-3** (Must) **Price approval.** The estimate is approved before repair. *Done when:* A refused repair has a checking fee rule.
+- **REP-4** (Must) **Warranty by part.** Saves days of warranty for each repair. *Done when:* search by phone or IMEI.
+- **REP-5** (Should) **Uncollected devices.** Lists devices left for over 30 days. *Done when:* reminder is ready to send.
+
+**Uses:** Job tracking, Advance and balance. **Words on screen:** device, ticket, repair.
+
+**Not included at first:** Asking for or saving phone passwords.
+
+**Check before selling:** Never save a customer’s passcode. E-waste rules.
+
+#### 29. Tailors and boutiques
+
+**How it works:** Measurements are taken → Advance is paid → Trial is done → Garment is delivered
+
+- **TAI-1** (Must) **Measurement book.** Saved by person and garment, with dates. *Done when:* old measurements are never overwritten.
+- **TAI-2** (Must) **Family under one number.** Father, mother and children in one account. *Done when:* each has separate measurements.
+- **TAI-3** (Must) **Design photos and fabric.** Photo of the cloth, design and customer’s notes. *Done when:* shows on the worker’s slip.
+- **TAI-4** (Must) **Trial and delivery dates.** A day list for trials and deliveries. *Done when:* warns when a day is too full.
+- **TAI-5** (Should) **Work by tailor.** Shows who is cutting, stitching or finishing, and pay by piece. *Done when:* only finished pieces count.
+
+**Uses:** Job tracking, Advance and balance, Booking. **Words on screen:** customer, garment, measurement.
+
+**Not included at first:** Automatic body measuring by camera.
+
+**Check before selling:** Care with customer photos and measurements.
+
+#### 30. Photo studios
+
+**How it works:** Client books → Pays an advance → Shoot is done → Photos are chosen → Album is delivered
+
+- **PHO-1** (Must) **Shoot calendar.** Date, place, team and equipment. *Done when:* A camera or person can’t be booked twice.
+- **PHO-2** (Must) **Packages.** Hours, photographers, album and video. *Done when:* extra hours are priced.
+- **PHO-3** (Must) **Photo choice page.** The client marks favourites from small copies. *Done when:* private link; closes after final choice.
+- **PHO-4** (Must) **Delivery steps.** Shoot, choice, editing, album, delivered. *Done when:* client sees the step and date.
+- **PHO-5** (Should) **Family dates.** Reminds the studio of the first birthday or anniversary. *Done when:* only for clients who agreed.
+
+**Uses:** Booking, Advance and balance, Job tracking. **Words on screen:** shoot, client, album.
+
+**Not included at first:** Storing full-size photos for free.
+
+**Check before selling:** Permission before showing client photos.
+
+#### 31. Pet grooming shops
+
+**How it works:** Owner books → Pet is checked → Grooming is done → Next visit is set
+
+- **PET-1** (Must) **Pet card.** Breed, age, weight, photo and behaviour, such as “bites”. *Done when:* warnings show in large text.
+- **PET-2** (Must) **Vaccination dates.** Shows what’s due and asks for proof. *Done when:* date and photo are saved.
+- **PET-3** (Must) **Grooming by size.** Price and time change with size and coat. *Done when:* slot length adjusts by itself.
+- **PET-4** (Must) **Before and after photos.** Shared with the owner when ready. *Done when:* owner’s permission before posting.
+- **PET-5** (Should) **Pickup time message.** Tells the owner about 20 minutes before finishing. *Done when:* one tap by the groomer.
+
+**Uses:** Booking, Plans and passes. **Words on screen:** pet, owner, groomer.
+
+**Not included at first:** Vet treatment.
+
+**Check before selling:** Vaccination and safety. No medical advice.
+
+#### 32. Clinics and dentists
+
+**How it works:** Patient books → Gets a token → Sees the doctor → Pays → Follow-up is set
+
+- **CLI-1** (Must) **Live token.** Patients see the current number and wait nearby. *Done when:* no patient names on the public screen.
+- **CLI-2** (Must) **Appointments and walk-ins.** Both in one list, with emergency first. *Done when:* doctor’s breaks are respected.
+- **CLI-3** (Must) **Visit notes and prescription.** The doctor writes and prints or shares it. *Done when:* only the doctor can change it; every view is recorded.
+- **CLI-4** (Must) **Follow-up.** Reminder for the next visit, with no health details in the message. *Done when:* patient can say no.
+- **CLI-5** (Should) **Treatment plan with payments.** For dentists: several visits, each with cost and balance. *Done when:* balance always matches payments.
+
+**Uses:** Booking, Advance and balance. **Words on screen:** patient, token, visit.
+
+**Not included at first:** Diagnosis, insurance claims, online medicine sales.
+
+**Check before selling:** Health data needs strict privacy, legal advice and a security check before starting.
